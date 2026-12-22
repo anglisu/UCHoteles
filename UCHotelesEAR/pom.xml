@@ -30,7 +30,12 @@
             <artifactId>UCHotelesBusiness</artifactId>
             <type>ejb</type>
         </dependency>
-        <!-- UCHotelesWeb.war se añadirá en la práctica 3.4 -->
+        <dependency>
+            <groupId>es.unican.ps.uchoteles</groupId>
+            <artifactId>UCHotelesWeb</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
     </dependencies>
 
     <build>
@@ -59,6 +64,12 @@
                             <artifactId>UCHotelesBusiness</artifactId>
                             <bundleFileName>UCHotelesBusiness.jar</bundleFileName>
                         </ejbModule>
+                        <webModule>
+                            <groupId>es.unican.ps.uchoteles</groupId>
+                            <artifactId>UCHotelesWeb</artifactId>
+                            <bundleFileName>UCHotelesWeb.war</bundleFileName>
+                            <contextRoot>/UCHoteles</contextRoot>
+                        </webModule>
                     </modules>
                 </configuration>
             </plugin>

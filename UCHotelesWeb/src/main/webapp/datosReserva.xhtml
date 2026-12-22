@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	<title>Datos de la reserva</title>
+</h:head>
+
+<h:body>
+	<h1>UCHoteles · Datos de la reserva</h1>
+	<h:form id="form">
+		<h:messages id="mensajes" style="color: red"/>
+
+		<p>
+			Importe total:
+			<h:outputText id="importe" value="#{reservarBean.reserva.importe}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText> €
+		</p>
+		<p>Las habitaciones quedan bloqueadas durante 10 minutos.</p>
+
+		<h2>Datos del cliente</h2>
+		<h:panelGrid columns="2">
+			<h:outputLabel for="dni" value="DNI:"/>
+			<h:inputText id="dni" value="#{reservarBean.cliente.dni}" required="true" requiredMessage="Introduzca el DNI"/>
+			<h:outputLabel for="nombre" value="Nombre:"/>
+			<h:inputText id="nombre" value="#{reservarBean.cliente.nombre}" required="true" requiredMessage="Introduzca el nombre"/>
+			<h:outputLabel for="apellido1" value="Primer apellido:"/>
+			<h:inputText id="apellido1" value="#{reservarBean.cliente.primerApellido}" required="true" requiredMessage="Introduzca el primer apellido"/>
+			<h:outputLabel for="apellido2" value="Segundo apellido:"/>
+			<h:inputText id="apellido2" value="#{reservarBean.cliente.segundoApellido}"/>
+			<h:outputLabel for="email" value="Email:"/>
+			<h:inputText id="email" value="#{reservarBean.cliente.email}" required="true" requiredMessage="Introduzca el email"/>
+		</h:panelGrid>
+
+		<h2>Datos de pago</h2>
+		<h:panelGrid columns="2">
+			<h:outputLabel for="tipoTarjeta" value="Tipo de tarjeta:"/>
+			<h:selectOneMenu id="tipoTarjeta" value="#{reservarBean.pago.tipo}">
+				<f:selectItems value="#{reservarBean.tiposTarjeta}"/>
+			</h:selectOneMenu>
+			<h:outputLabel for="numTarjeta" value="Nº de tarjeta:"/>
+			<h:inputText id="numTarjeta" value="#{reservarBean.pago.numTarjeta}" required="true" requiredMessage="Introduzca el nº de tarjeta"/>
+			<h:outputLabel for="cvc" value="CVC:"/>
+			<h:inputText id="cvc" value="#{reservarBean.pago.cvc}" size="4" required="true" requiredMessage="Introduzca el CVC"/>
+			<h:outputLabel for="mesCaducidad" value="Mes de caducidad:"/>
+			<h:inputText id="mesCaducidad" value="#{reservarBean.pago.mesCaducidad}" size="2" required="true"
+					requiredMessage="Introduzca el mes de caducidad"
+					converterMessage="El mes de caducidad debe ser un número"
+					validatorMessage="El mes de caducidad debe estar entre 1 y 12">
+				<f:validateLongRange minimum="1" maximum="12"/>
+			</h:inputText>
+			<h:outputLabel for="anhoCaducidad" value="Año de caducidad:"/>
+			<h:inputText id="anhoCaducidad" value="#{reservarBean.pago.anhoCaducidad}" size="4" required="true"
+					requiredMessage="Introduzca el año de caducidad"
+					converterMessage="El año de caducidad debe ser un número"/>
+		</h:panelGrid>
+		<br/>
+		<h:commandButton id="confirmar" value="Confirmar" action="#{reservarBean.confirmar}"/>
+	</h:form>
+</h:body>
+</html>
