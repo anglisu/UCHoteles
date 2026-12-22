@@ -35,11 +35,11 @@ import jakarta.ejb.TimerService;
 /**
  * Lógica de los casos de uso Reservar, Consultar reserva y Cancelar reserva.
  *
- * <p>El bloqueo de 10 minutos se implementa guardando la reserva como PENDIENTE
+ * El bloqueo de 10 minutos se implementa guardando la reserva como PENDIENTE
  * (cuenta como ocupada) y programando un temporizador no persistente que la
- * elimina si para entonces no se ha confirmado.</p>
+ * elimina si para entonces no se ha confirmado.
  *
- * <p>Lo usa el actor Usuario, que no necesita identificarse: acceso libre.</p>
+ * Lo usa el actor Usuario, que no necesita identificarse: acceso libre.
  */
 @Stateless
 @PermitAll

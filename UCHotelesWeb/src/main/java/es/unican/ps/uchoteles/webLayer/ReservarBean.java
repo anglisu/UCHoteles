@@ -30,8 +30,8 @@ import jakarta.inject.Named;
  * reserva en curso (hotel, fechas, selección) entre las páginas:
  * index → listaHoteles → disponibilidad → datosReserva → confirmacion.
  *
- * <p>Cada método de acción devuelve la página siguiente, o null para quedarse
- * en la misma mostrando el mensaje de error.</p>
+ * Cada método de acción devuelve la página siguiente, o null para quedarse
+ * en la misma mostrando el mensaje de error.
  */
 @Named
 @SessionScoped

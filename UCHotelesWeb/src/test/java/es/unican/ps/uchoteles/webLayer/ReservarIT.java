@@ -20,10 +20,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 /**
  * Prueba de aceptación automatizada del caso de uso Reservar (flujo principal).
  *
- * <p>Necesita la aplicación desplegada en GlassFish y los datos de
+ * Necesita la aplicación desplegada en GlassFish y los datos de
  * src/test/resources/datos-prueba.sql cargados en la BD. Por eso se llama *IT y
  * Maven no la ejecuta en {@code mvn verify}: se lanza desde Eclipse con
- * Run As &gt; JUnit Test. La URL se puede cambiar con -DbaseUrl=...</p>
+ * Run As > JUnit Test. La URL se puede cambiar con -DbaseUrl=...
  */
 class ReservarIT {
 
