@@ -24,6 +24,7 @@ import es.unican.ps.uchoteles.common.exceptions.HabitacionNoDisponibleException;
 import es.unican.ps.uchoteles.common.exceptions.ReservaCaducadaException;
 import es.unican.ps.uchoteles.common.exceptions.ReservaNoAccesibleException;
 import jakarta.annotation.Resource;
+import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.ejb.Timeout;
@@ -37,8 +38,11 @@ import jakarta.ejb.TimerService;
  * <p>El bloqueo de 10 minutos se implementa guardando la reserva como PENDIENTE
  * (cuenta como ocupada) y programando un temporizador no persistente que la
  * elimina si para entonces no se ha confirmado.</p>
+ *
+ * <p>Lo usa el actor Usuario, que no necesita identificarse: acceso libre.</p>
  */
 @Stateless
+@PermitAll
 public class GestionReservas implements IGestionReservas {
 
     /** Minutos que se mantienen bloqueadas las habitaciones a la espera de confirmar. */

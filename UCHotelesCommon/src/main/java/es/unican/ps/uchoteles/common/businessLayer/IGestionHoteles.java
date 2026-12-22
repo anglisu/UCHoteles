@@ -10,7 +10,7 @@ import es.unican.ps.uchoteles.common.exceptions.OperacionNoValidaException;
 import jakarta.ejb.Local;
 
 /**
- * Operaciones del gerente (se protegerán con el rol GERENTE en la práctica 3.5).
+ * Operaciones del gerente (protegidas con el rol GERENTE en GestionHoteles).
  * Todas las operaciones pueden lanzar DataAccessException.
  */
 @Local

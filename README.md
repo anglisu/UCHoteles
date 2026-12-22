@@ -25,7 +25,7 @@ Paquetes según el diseño de la práctica 3.1:
 - **3.2 Capa de negocio**: implementada, con pruebas unitarias (JUnit 5 + Mockito) que aíslan la capa DAO y el `TimerService`.
 - **3.3 Capa DAO**: entidades anotadas según el diseño de la BD, DAO con JPA sobre MySQL (recurso JDBC `jdbc/UCHoteles`), prueba unitaria de `ReservasDAO.habitacionesReservadas` y prueba de integración de `GestionReservas.consultarDisponibilidad`.
 - **3.4 Capa web**: caso de uso Reservar con Jakarta Faces (`ReservarBean` y 5 Facelets) y una prueba de aceptación automatizada con Selenium (`ReservarIT`).
-- 3.5 Seguridad: pendiente.
+- **3.5 Seguridad**: rol GERENTE, EJB anotados con `@PermitAll`/`@RolesAllowed` y vistas `/gerente/*` protegidas en `web.xml`.
 
 ## Capa web (3.4)
 
@@ -54,6 +54,46 @@ los datos del cliente y del pago y comprueba que se muestra el nº de reserva.
 2. En Eclipse, botón derecho sobre `ReservarIT` › Run As › JUnit Test (hace falta Chrome).
 
 Termina en `IT` para que `mvn verify` no la ejecute, porque necesita el servidor arrancado.
+
+## Seguridad (3.5)
+
+### Política de control de accesos
+
+| Rol | Quién | Acceso |
+|---|---|---|
+| (ninguno) | Usuario, sin identificarse | Vistas del caso de uso Reservar e interfaces `IConsultaHoteles` e `IGestionReservas` |
+| `GERENTE` | Gerente de un hotel, con usuario y contraseña | Además, vistas `/gerente/*` e interfaz `IGestionHoteles` |
+
+- **Capa de negocio**: `GestionReservas` lleva `@PermitAll`. `GestionHoteles` lleva `@DeclareRoles("GERENTE")` y `@PermitAll`
+  a nivel de clase (búsqueda de hoteles), y `@RolesAllowed("GERENTE")` en los 5 métodos de `IGestionHoteles`.
+  Si alguien sin el rol los invoca, el contenedor lanza `EJBAccessException`.
+- **Capa web** (`WEB-INF/web.xml`): `security-constraint` sobre `/gerente/*` para el rol `GERENTE`, autenticación
+  `BASIC` contra el realm `file` de GlassFish y declaración del rol. La vista del gerente es `gerente/hotel.xhtml`,
+  solo con un mensaje de bienvenida.
+- **Rol → grupo**: `UCHotelesEAR/src/main/application/META-INF/glassfish-application.xml` asigna el rol `GERENTE`
+  al grupo `gerentes` del realm `file`. Vale para el WAR y los EJB porque va en el EAR.
+
+### Usuarios en GlassFish
+
+```bat
+asadmin create-file-user --groups gerentes gerente1
+asadmin create-file-user --groups gerentes gerente2
+asadmin create-file-user --groups clientes cliente1
+asadmin list-file-users
+```
+
+Cada comando pide la contraseña. `cliente1` no es gerente y sirve para comprobar que se le deniega el acceso.
+También se puede hacer en la consola (http://localhost:4848) › Configurations › server-config › Security › Realms › file › Manage Users.
+
+### Comprobación tras desplegar
+
+1. http://localhost:8080/UCHoteles/ : la reserva funciona sin pedir usuario.
+2. http://localhost:8080/UCHoteles/gerente/hotel.xhtml : el navegador pide usuario y contraseña.
+   - `gerente1` → muestra "Bienvenido, gerente1".
+   - `cliente1` → error 403 (autenticado pero sin el rol).
+   - Cancelar → error 401.
+
+Con BASIC el navegador recuerda el usuario: para probar con otro hay que cerrar el navegador o usar una ventana privada.
 
 ## Compilar y probar
 

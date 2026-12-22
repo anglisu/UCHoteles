@@ -13,15 +13,20 @@ import es.unican.ps.uchoteles.common.domain.Hotel;
 import es.unican.ps.uchoteles.common.domain.Reserva;
 import es.unican.ps.uchoteles.common.domain.TipoHabitacion;
 import es.unican.ps.uchoteles.common.exceptions.OperacionNoValidaException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
 /**
  * Búsqueda de hoteles (usuario) y gestión de hoteles y sus tipos de habitación
- * (gerente). En la práctica 3.5 los métodos de IGestionHoteles se anotarán con
- * {@code @RolesAllowed("GERENTE")}.
+ * (gerente). La búsqueda está abierta a todos; los métodos de IGestionHoteles
+ * solo los puede invocar el rol GERENTE.
  */
 @Stateless
+@DeclareRoles("GERENTE")
+@PermitAll
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
     @EJB
@@ -51,11 +56,13 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     // ---------------------------------------------------------------- IGestionHoteles
 
     @Override
+    @RolesAllowed("GERENTE")
     public Hotel consultarHotel(String nombre) {
         return buscarHotelPorNombre(nombre);
     }
 
     @Override
+    @RolesAllowed("GERENTE")
     public List<Reserva> consultarReservasHotel(Long idHotel) {
         if (idHotel == null) {
             return new ArrayList<>();
@@ -64,6 +71,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     @Override
+    @RolesAllowed("GERENTE")
     public Hotel modificarHabitaciones(Long idHotel, List<Habitacion> habitaciones)
             throws OperacionNoValidaException {
         Hotel hotel = buscarHotel(idHotel);
@@ -86,6 +94,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     @Override
+    @RolesAllowed("GERENTE")
     public Hotel anhadirTipoHabitacion(Long idHotel, Habitacion habitacion) throws OperacionNoValidaException {
         Hotel hotel = buscarHotel(idHotel);
         validar(habitacion);
@@ -97,6 +106,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     @Override
+    @RolesAllowed("GERENTE")
     public Hotel eliminarTipoHabitacion(Long idHotel, TipoHabitacion tipo) throws OperacionNoValidaException {
         Hotel hotel = buscarHotel(idHotel);
         Habitacion h = hotel.getHabitacion(tipo);
